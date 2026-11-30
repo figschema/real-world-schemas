@@ -24,6 +24,7 @@ The best database-design education is reading how real systems model real proble
 | [Penpot](apps/penpot/) | Open-source design & prototyping | 59 | Clojure · PostgreSQL | MPL-2.0 | ✅ done |
 | [BookStack](apps/bookstack/) | The self-hosted wiki & docs platform | 41 | PHP · MySQL | MIT | ✅ done |
 | [Umami](apps/umami/) | Open-source web analytics | 29 | Node · PostgreSQL | MIT | 🚧 in progress |
+| [Memos](apps/memos/) | Open-source note-taking | 13 | Go · PostgreSQL | MIT | 🚧 in progress |
 
 One new schema every week.
 
