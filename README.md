@@ -22,7 +22,7 @@ The best database-design education is reading how real systems model real proble
 | [MediaWiki](apps/mediawiki/) | The wiki engine behind Wikipedia | 64 | PHP · MySQL | GPL-2.0+ | ✅ done |
 | [Matomo](apps/matomo/) | Open-source web analytics | 26 | PHP · MySQL | GPL-3.0 | ✅ done |
 | [Penpot](apps/penpot/) | Open-source design & prototyping | 59 | Clojure · PostgreSQL | MPL-2.0 | ✅ done |
-| [BookStack](apps/bookstack/) | The self-hosted wiki & docs platform | 41 | PHP · MySQL | MIT | 🚧 in progress |
+| [BookStack](apps/bookstack/) | The self-hosted wiki & docs platform | 41 | PHP · MySQL | MIT | ✅ done |
 
 One new schema every week.
 

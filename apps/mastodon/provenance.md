@@ -32,4 +32,5 @@ Alternative reproduction path: run Mastodon against PostgreSQL and `pg_dump --sc
 - [ ] SVG + thumbnail exported
 - [ ] DBML exported from FigSchema
 - [ ] dictionary.md exported from FigSchema
+- [ ] mermaid exported from FigSchema
 - [ ] FigJam Community file published, link added to the entry

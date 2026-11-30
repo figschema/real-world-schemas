@@ -1,6 +1,6 @@
 # BookStack database schema
 
-> 🚧 **In progress** - captured, being arranged. This banner disappears when the diagram lands.
+![BookStack database schema - ER diagram](schema.svg)
 
 The database behind the self-hosted wiki and documentation platform: 41 tables where the four content types - books, chapters, pages, shelves - are no longer tables at all, but rows. Captured from the project's own 103 migrations at tag `v26.09.3`, replayed against MySQL 8.4.
 
@@ -29,8 +29,9 @@ The database behind the self-hosted wiki and documentation platform: 41 tables w
 
 ## Interactive version
 
-⏳ Public FigJam file - link lands after the Community publish.
+Explore this schema interactively in FigJam - pan, zoom, and duplicate it:
 
+**[BookStack Database Schema - ER Diagram · Real-World Schemas #7](https://www.figma.com/community/file/1709218319484384062)
 ---
 
 *Diagram rendered with [FigSchema](https://figschema.com). BookStack is copyright the BookStack team - this gallery is unaffiliated; the diagram and annotations are CC BY 4.0.*

@@ -1,0 +1,368 @@
+%% Diagrammed with FigSchema
+erDiagram
+    activities {
+        int_unsigned id PK
+        varchar(191) type
+        text detail
+        int user_id
+        varchar(45) ip
+        bigint_unsigned loggable_id
+        varchar(191) loggable_type
+        timestamp created_at
+        timestamp updated_at
+    }
+    api_tokens {
+        int_unsigned id PK
+        varchar(191) name
+        varchar(191) token_id UK
+        varchar(191) secret
+        int_unsigned user_id
+        date expires_at
+        timestamp created_at
+        timestamp updated_at
+    }
+    attachments {
+        int_unsigned id PK
+        varchar(191) name
+        text path
+        varchar(20) extension
+        bigint_unsigned uploaded_to
+        tinyint(1) external
+        int order
+        int_unsigned created_by
+        int_unsigned updated_by
+        timestamp created_at
+        timestamp updated_at
+    }
+    bookshelves_books {
+        bigint_unsigned bookshelf_id PK
+        bigint_unsigned book_id PK
+        int_unsigned order
+    }
+    cache {
+        varchar(191) key UK
+        mediumtext value
+        int expiration
+    }
+    comments {
+        int_unsigned id PK
+        bigint_unsigned commentable_id
+        varchar(191) commentable_type
+        longtext html
+        int_unsigned parent_id
+        int_unsigned local_id
+        int_unsigned created_by
+        int_unsigned updated_by
+        timestamp created_at
+        timestamp updated_at
+        varchar(191) content_ref
+        tinyint(1) archived
+    }
+    deletions {
+        int_unsigned id PK
+        int_unsigned deleted_by
+        varchar(100) deletable_type
+        bigint_unsigned deletable_id
+        timestamp created_at
+        timestamp updated_at
+    }
+    email_confirmations {
+        int_unsigned id PK
+        int user_id
+        varchar(191) token
+        timestamp created_at
+        timestamp updated_at
+    }
+    entities {
+        bigint_unsigned id PK
+        varchar(10) type PK
+        varchar(191) name
+        varchar(191) slug
+        bigint_unsigned book_id
+        bigint_unsigned chapter_id
+        int_unsigned priority
+        timestamp created_at
+        timestamp updated_at
+        timestamp deleted_at
+        int_unsigned created_by
+        int_unsigned updated_by
+        int_unsigned owned_by
+    }
+    entity_container_data {
+        bigint_unsigned entity_id PK
+        varchar(10) entity_type PK
+        text description
+        text description_html
+        bigint_unsigned default_template_id
+        int_unsigned image_id
+        int_unsigned sort_rule_id
+    }
+    entity_page_data {
+        bigint_unsigned page_id PK
+        tinyint(1) draft
+        tinyint(1) template
+        int_unsigned revision_count
+        varchar(50) editor
+        longtext html
+        longtext text
+        longtext markdown
+    }
+    entity_permissions {
+        bigint_unsigned id PK
+        bigint_unsigned entity_id
+        varchar(25) entity_type
+        int_unsigned role_id
+        tinyint(1) view
+        tinyint(1) create
+        tinyint(1) update
+        tinyint(1) delete
+    }
+    failed_jobs {
+        bigint_unsigned id PK
+        varchar(191) uuid UK
+        text connection
+        text queue
+        longtext payload
+        longtext exception
+        timestamp failed_at
+    }
+    favourites {
+        int_unsigned id PK
+        int user_id
+        bigint_unsigned favouritable_id
+        varchar(100) favouritable_type
+        timestamp created_at
+        timestamp updated_at
+    }
+    images {
+        int_unsigned id PK
+        varchar(191) name
+        varchar(191) url
+        timestamp created_at
+        timestamp updated_at
+        int_unsigned created_by
+        int_unsigned updated_by
+        varchar(400) path
+        varchar(191) type
+        bigint_unsigned uploaded_to
+    }
+    imports {
+        int_unsigned id PK
+        varchar(191) name
+        varchar(191) path
+        int size
+        varchar(191) type
+        longtext metadata
+        int_unsigned created_by
+        timestamp created_at
+        timestamp updated_at
+    }
+    jobs {
+        bigint_unsigned id PK
+        varchar(191) queue
+        longtext payload
+        tinyint_unsigned attempts
+        int_unsigned reserved_at
+        int_unsigned available_at
+        int_unsigned created_at
+    }
+    joint_permissions {
+        int role_id PK
+        varchar(191) entity_type PK
+        bigint_unsigned entity_id PK
+        tinyint_unsigned status
+        int_unsigned owner_id
+    }
+    mention_history {
+        int_unsigned id PK
+        varchar(50) mentionable_type
+        bigint_unsigned mentionable_id
+        int_unsigned from_user_id
+        int_unsigned to_user_id
+        timestamp created_at
+        timestamp updated_at
+    }
+    mfa_values {
+        int_unsigned id PK
+        int user_id
+        varchar(20) method
+        text value
+        timestamp created_at
+        timestamp updated_at
+    }
+    migrations {
+        int_unsigned id PK
+        varchar(191) migration
+        int batch
+    }
+    page_revisions {
+        int_unsigned id PK
+        bigint_unsigned page_id
+        varchar(191) name
+        longtext html
+        longtext text
+        int_unsigned created_by
+        timestamp created_at
+        timestamp updated_at
+        varchar(191) slug
+        varchar(191) book_slug
+        varchar(191) type
+        longtext markdown
+        varchar(191) summary
+        int revision_number
+    }
+    password_resets {
+        varchar(191) email
+        varchar(191) token
+        timestamp created_at
+    }
+    permission_role {
+        int_unsigned permission_id PK
+        int_unsigned role_id PK
+    }
+    references {
+        bigint_unsigned id PK
+        bigint_unsigned from_id
+        varchar(25) from_type
+        bigint_unsigned to_id
+        varchar(25) to_type
+    }
+    role_permissions {
+        int_unsigned id PK
+        varchar(191) name UK
+        timestamp created_at
+        timestamp updated_at
+    }
+    role_user {
+        int_unsigned user_id PK
+        int_unsigned role_id PK
+    }
+    roles {
+        int_unsigned id PK
+        varchar(191) display_name
+        varchar(191) description
+        timestamp created_at
+        timestamp updated_at
+        varchar(191) system_name
+        varchar(180) external_auth_id
+        tinyint(1) mfa_enforced
+    }
+    search_terms {
+        int_unsigned id PK
+        varchar(180) term
+        varchar(100) entity_type
+        bigint_unsigned entity_id
+        int score
+    }
+    sessions {
+        varchar(191) id UK
+        int user_id
+        varchar(45) ip_address
+        text user_agent
+        text payload
+        int last_activity
+    }
+    settings {
+        varchar(191) setting_key PK
+        text value
+        timestamp created_at
+        timestamp updated_at
+        varchar(50) type
+    }
+    slug_history {
+        int_unsigned id PK
+        varchar(10) sluggable_type
+        bigint_unsigned sluggable_id
+        varchar(191) slug
+        varchar(191) parent_slug
+        timestamp created_at
+        timestamp updated_at
+    }
+    social_accounts {
+        int_unsigned id PK
+        int user_id
+        varchar(191) driver
+        varchar(191) driver_id
+        varchar(191) avatar
+        timestamp created_at
+        timestamp updated_at
+    }
+    sort_rules {
+        int_unsigned id PK
+        varchar(191) name
+        text sequence
+        timestamp created_at
+        timestamp updated_at
+    }
+    tags {
+        int_unsigned id PK
+        bigint_unsigned entity_id
+        varchar(100) entity_type
+        varchar(191) name
+        varchar(191) value
+        int order
+        timestamp created_at
+        timestamp updated_at
+    }
+    user_invites {
+        int_unsigned id PK
+        int user_id
+        varchar(191) token
+        timestamp created_at
+        timestamp updated_at
+    }
+    users {
+        int_unsigned id PK
+        varchar(191) name
+        varchar(191) email UK
+        varchar(60) password
+        varchar(100) remember_token
+        timestamp created_at
+        timestamp updated_at
+        tinyint(1) email_confirmed
+        int image_id
+        varchar(191) external_auth_id
+        varchar(191) system_name
+        varchar(180) slug UK
+    }
+    views {
+        int_unsigned id PK
+        int user_id
+        bigint_unsigned viewable_id
+        varchar(191) viewable_type
+        int views
+        timestamp created_at
+        timestamp updated_at
+    }
+    watches {
+        int_unsigned id PK
+        int user_id
+        bigint_unsigned watchable_id
+        varchar(100) watchable_type
+        tinyint_unsigned level
+        timestamp created_at
+        timestamp updated_at
+    }
+    webhook_tracked_events {
+        int_unsigned id PK
+        int webhook_id
+        varchar(50) event
+        timestamp created_at
+        timestamp updated_at
+    }
+    webhooks {
+        int_unsigned id PK
+        varchar(150) name
+        tinyint(1) active
+        varchar(500) endpoint
+        timestamp created_at
+        timestamp updated_at
+        int_unsigned timeout
+        text last_error
+        timestamp last_called_at
+        timestamp last_errored_at
+    }
+    permission_role }o--|| role_permissions : permission_id
+    permission_role }o--|| roles : role_id
+    role_user }o--|| roles : role_id
+    role_user }o--|| users : user_id
