@@ -25,6 +25,7 @@ The best database-design education is reading how real systems model real proble
 | [BookStack](apps/bookstack/) | The self-hosted wiki & docs platform | 41 | PHP · MySQL | MIT | ✅ done |
 | [Umami](apps/umami/) | Open-source web analytics | 29 | Node · PostgreSQL | MIT | 🚧 in progress |
 | [Memos](apps/memos/) | Open-source note-taking | 13 | Go · PostgreSQL | MIT | 🚧 in progress |
+| [Listmonk](apps/listmonk/) | Open-source newsletter & mailing lists | 16 | Go · PostgreSQL | AGPL-3.0 | 🚧 in progress |
 
 One new schema every week.
 
