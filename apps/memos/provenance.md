@@ -45,4 +45,4 @@ Alternative reproduction path: run Memos against PostgreSQL (the binary migrates
 - [x] dictionary.md exported from FigSchema
 - [x] mermaid exported from FigSchema
 - [x] SVG + thumbnail exported
-- [ ] FigJam Community file published, link added to the entry
+- [x] FigJam Community file published, link added to the entry
