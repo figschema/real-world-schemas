@@ -22,7 +22,7 @@ A committed-schema capture - the lightest in the gallery so far: Memos ships its
 
    The committed `extract.js` lifts column-level `PRIMARY KEY` / `UNIQUE` to table-level constraint lines (10 primary keys + 6 uniques), inlines Memos' single-column unique INDEX (`idx_user_email` - uniqueness guarantees that ship as indexes survive the import), drops the 8 secondary indexes (not modeled), strips 1 CHECK tail (`space_member.role`), and skips 6 composite keys with warnings (the import models single-column keys). Quoted identifiers are preserved (`"user"` - a reserved word, quoted by the project itself).
 
-3. Derived stats, counted from `LATEST.sql` and the converted import file on 2026-11-30: **13 tables · 81 columns · 11 primary keys (1 composite) · 1 foreign key · 12 unique guarantees (7 single-column, 5 composite) · 8 secondary indexes · 0 views**. Source and converted file reconcile table-for-table and column-for-column (81 = 81).
+3. Derived stats, counted from `LATEST.sql` and the converted import file on 2026-11-30: **13 tables · 82 columns · 11 primary keys (1 composite) · 1 foreign key · 12 unique guarantees (7 single-column, 5 composite) · 8 secondary indexes · 0 views**. Source, converted file, DBML, dictionary and Mermaid reconcile table-for-table and column-for-column (82 = 82 = 82 = 82). Parsing note: `user_setting.key` is a column literally named `key` - constraint-keyword filters must treat a keyword-starting line as a column when a type token follows (the repo verifiers' shared DDL parser eats it, which is why their raw run flags a phantom EXTRA COLUMN; the type-aware count above is the source of truth).
 
 Replay notes, each verified against the sources:
 
@@ -41,8 +41,8 @@ Alternative reproduction path: run Memos against PostgreSQL (the binary migrates
 - [x] captured from Memos 26.11.3 on 2026-11-30
 - [x] source copy + converted import stored locally in `work/`, confirmed gitignored
 - [x] table/FK counts verified against the source (13 · 1)
-- [ ] DBML exported from FigSchema
-- [ ] dictionary.md exported from FigSchema
-- [ ] mermaid exported from FigSchema
-- [ ] SVG + thumbnail exported
+- [x] DBML exported from FigSchema
+- [x] dictionary.md exported from FigSchema
+- [x] mermaid exported from FigSchema
+- [x] SVG + thumbnail exported
 - [ ] FigJam Community file published, link added to the entry

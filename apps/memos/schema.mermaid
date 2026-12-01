@@ -1,0 +1,111 @@
+%% Diagrammed with FigSchema
+erDiagram
+    attachment {
+        serial id PK
+        text uid UK
+        integer creator_id
+        bigint created_ts
+        bigint updated_ts
+        text filename
+        bytea blob
+        text type
+        integer size
+        integer memo_id
+        text storage_type
+        text reference
+        text payload
+    }
+    idp {
+        serial id PK
+        text uid UK
+        text name
+        text type
+        text identifier_filter
+        jsonb config
+    }
+    inbox {
+        serial id PK
+        bigint created_ts
+        integer sender_id
+        integer receiver_id
+        text status
+        text message
+    }
+    memo {
+        serial id PK
+        text uid UK
+        integer creator_id
+        bigint created_ts
+        bigint updated_ts
+        text row_status
+        text content
+        text visibility
+        boolean pinned
+        jsonb payload
+        integer space_id
+    }
+    memo_relation {
+        integer memo_id
+        integer related_memo_id
+        text type
+    }
+    memo_share {
+        serial id PK
+        text uid UK
+        integer memo_id FK
+        integer creator_id
+        bigint created_ts
+        bigint expires_ts
+    }
+    reaction {
+        serial id PK
+        bigint created_ts
+        integer creator_id
+        integer memo_id
+        text reaction_type
+    }
+    space {
+        serial id PK
+        text uid UK
+        text title
+        text description
+        jsonb payload
+    }
+    space_member {
+        integer space_id
+        integer user_id
+        text status
+        text role
+    }
+    system_setting {
+        text name PK
+        text value
+        text description
+    }
+    user {
+        serial id PK
+        bigint created_ts
+        bigint updated_ts
+        text row_status
+        text username UK
+        text role
+        text email UK
+        text nickname
+        text password_hash
+        text avatar_url
+        text description
+    }
+    user_identity {
+        serial id PK
+        integer user_id
+        text provider
+        text extern_uid
+        bigint created_ts
+        bigint updated_ts
+    }
+    user_setting {
+        integer user_id
+        text key
+        text value
+    }
+    memo_share }o--|| memo : memo_id
