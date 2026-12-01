@@ -42,8 +42,8 @@ Alternative reproduction path: run Listmonk's docker image against PostgreSQL (t
 - [x] captured from Listmonk v6.2.0 on 2026-11-30
 - [x] source copy + converted import stored locally in `work/`, confirmed gitignored
 - [x] table/FK counts verified against the source (16 · 19)
-- [ ] DBML exported from FigSchema
-- [ ] dictionary.md exported from FigSchema
-- [ ] mermaid exported from FigSchema
-- [ ] SVG + thumbnail exported
+- [x] DBML exported from FigSchema
+- [x] dictionary.md exported from FigSchema
+- [x] mermaid exported from FigSchema
+- [x] SVG + thumbnail exported
 - [ ] FigJam Community file published, link added to the entry

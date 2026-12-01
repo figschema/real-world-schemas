@@ -1,0 +1,179 @@
+%% Diagrammed with FigSchema
+erDiagram
+    bounces {
+        serial id PK
+        integer subscriber_id FK
+        integer campaign_id FK
+        bounce_type type
+        text source
+        jsonb meta
+        timestamp_with_time_zone created_at
+    }
+    campaign_lists {
+        bigserial id PK
+        integer campaign_id FK
+        integer list_id FK
+        text list_name
+    }
+    campaign_media {
+        integer campaign_id FK
+        integer media_id FK
+        text filename
+    }
+    campaign_views {
+        bigserial id PK
+        integer campaign_id FK
+        integer subscriber_id FK
+        timestamp_with_time_zone created_at
+    }
+    campaigns {
+        serial id PK
+        uuid uuid UK
+        text name
+        text subject
+        text from_email
+        text body
+        text body_source
+        text altbody
+        content_type content_type
+        timestamp_with_time_zone send_at
+        jsonb headers
+        jsonb attribs
+        campaign_status status
+        varchar(100)[] tags
+        campaign_type type
+        text messenger
+        integer template_id FK
+        int to_send
+        int sent
+        int max_subscriber_id
+        int last_subscriber_id
+        boolean archive
+        text archive_slug UK
+        integer archive_template_id FK
+        jsonb archive_meta
+        timestamp_with_time_zone started_at
+        timestamp_with_time_zone created_at
+        timestamp_with_time_zone updated_at
+    }
+    link_clicks {
+        bigserial id PK
+        integer campaign_id FK
+        integer link_id FK
+        integer subscriber_id FK
+        timestamp_with_time_zone created_at
+    }
+    links {
+        serial id PK
+        uuid uuid UK
+        text url UK
+        timestamp_with_time_zone created_at
+    }
+    lists {
+        serial id PK
+        uuid uuid UK
+        text name
+        list_type type
+        list_optin optin
+        list_status status
+        varchar(100)[] tags
+        text description
+        timestamp_with_time_zone created_at
+        timestamp_with_time_zone updated_at
+    }
+    media {
+        serial id PK
+        uuid uuid UK
+        text provider
+        text filename
+        text content_type
+        text thumb
+        jsonb meta
+        timestamp_with_time_zone created_at
+    }
+    roles {
+        serial id PK
+        role_type type
+        integer parent_id FK
+        integer list_id FK
+        text[] permissions
+        text name
+        timestamp_with_time_zone created_at
+        timestamp_with_time_zone updated_at
+    }
+    sessions {
+        text id PK
+        jsonb data
+        timestamp_without_time_zone created_at
+    }
+    settings {
+        text key UK
+        jsonb value
+        timestamp_with_time_zone updated_at
+    }
+    subscriber_lists {
+        integer subscriber_id FK
+        integer list_id FK
+        jsonb meta
+        subscription_status status
+        timestamp_with_time_zone created_at
+        timestamp_with_time_zone updated_at
+    }
+    subscribers {
+        serial id PK
+        uuid uuid UK
+        text email UK
+        text name
+        jsonb attribs
+        subscriber_status status
+        timestamp_with_time_zone created_at
+        timestamp_with_time_zone updated_at
+    }
+    templates {
+        serial id PK
+        text name
+        template_type type
+        text subject
+        text body
+        text body_source
+        boolean is_default
+        timestamp_with_time_zone created_at
+        timestamp_with_time_zone updated_at
+    }
+    users {
+        serial id PK
+        text username UK
+        boolean password_login
+        text password
+        text email UK
+        text name
+        text avatar
+        user_type type
+        integer user_role_id FK
+        integer list_role_id FK
+        user_status status
+        twofa_type twofa_type
+        text twofa_key
+        timestamp_with_time_zone loggedin_at
+        timestamp_with_time_zone created_at
+        timestamp_with_time_zone updated_at
+    }
+    bounces }o--|| campaigns : campaign_id
+    bounces }o--|| subscribers : subscriber_id
+    campaign_lists }o--|| campaigns : campaign_id
+    campaign_lists }o--|| lists : list_id
+    campaign_media }o--|| campaigns : campaign_id
+    campaign_media }o--|| media : media_id
+    campaign_views }o--|| campaigns : campaign_id
+    campaign_views }o--|| subscribers : subscriber_id
+    campaigns }o--|| templates : archive_template_id
+    campaigns }o--|| templates : template_id
+    link_clicks }o--|| campaigns : campaign_id
+    link_clicks }o--|| links : link_id
+    link_clicks }o--|| subscribers : subscriber_id
+    roles }o--|| lists : list_id
+    roles }o--|| roles : parent_id
+    subscriber_lists }o--|| lists : list_id
+    subscriber_lists }o--|| subscribers : subscriber_id
+    users }o--|| roles : list_role_id
+    users }o--|| roles : user_role_id
