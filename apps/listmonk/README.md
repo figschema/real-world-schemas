@@ -1,6 +1,6 @@
 # Listmonk database schema
 
-> ![Listmonk database schema - ER diagram](schema.svg)
+![Listmonk database schema - ER diagram](schema.svg)
 
 The database behind the open-source newsletter and mailing-list manager: 16 tables where the foreign-key graph is built around deletion - wipe a subscriber and the analytics survive as rows with a null, by design. Captured from the project's committed `schema.sql` at `v6.2.0` (the file `listmonk --install` loads), PostgreSQL dialect.
 
@@ -34,8 +34,7 @@ The database behind the open-source newsletter and mailing-list manager: 16 tabl
 
 ## Interactive version
 
-⏳ Public FigJam file - link lands after the Community publish.
-
+**[Listmonk Database Schema - ER Diagram · Real-World Schemas #9](https://www.figma.com/community/file/1714581808615241835)**
 ---
 
 *Diagram rendered with [FigSchema](https://figschema.com). Listmonk is copyright the Listmonk team - this gallery is unaffiliated; the diagram and annotations are CC BY 4.0.*
