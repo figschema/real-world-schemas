@@ -4,6 +4,8 @@
 
 The database behind the open-source design-and-prototyping platform: 59 tables, 65 foreign keys with real engine-level integrity, and file data sharded across sixteen physical tables.
 
+**Read the full walkthrough:** [The Penpot database schema, visualized - figschema.com](https://figschema.com/blog/penpot-database-schema)
+
 ## At a glance
 
 | | |
