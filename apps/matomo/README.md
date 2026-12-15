@@ -4,6 +4,8 @@
 
 The database behind the leading open-source web-analytics platform: 26 tables, zero foreign keys, and the leanest tracking core in this gallery - the famously wide log tables of Matomo 3 are gone.
 
+**Read the full walkthrough:** [The Matomo database schema, visualized - figschema.com](https://figschema.com/blog/matomo-database-schema)
+
 ## At a glance
 
 | | |
